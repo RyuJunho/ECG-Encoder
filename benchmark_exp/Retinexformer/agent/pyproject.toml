@@ -1,0 +1,22 @@
+[project]
+name = "retinexformer-benchmark-agent"
+version = "0.1.0"
+requires-python = "==3.10.*"
+dependencies = [
+  "torch",
+  "torchvision",
+  "opencv-python",
+  "scikit-image",
+  "pyyaml",
+  "tqdm",
+  "natsort",
+  "einops",
+  "addict",
+  "future",
+  "lmdb",
+  "requests",
+  "scipy",
+  "pyiqa",
+  "lpips",
+  "yapf",
+]

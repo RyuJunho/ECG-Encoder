@@ -1,0 +1,20 @@
+[project]
+name = "nerco-agent"
+version = "0.2.0"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "numpy",
+  "pillow",
+  "torch==2.4.1+cpu",
+  "torchvision==0.19.1+cpu",
+  "dominate",
+  "visdom",
+  "tqdm",
+  "ftfy",
+  "regex",
+  "setuptools",
+  "packaging",
+]
+
+[tool.uv]
+python-preference = "managed"

@@ -1,0 +1,23 @@
+[project]
+name = "diff-retinex-plus-benchmark-agent"
+version = "0.1.0"
+requires-python = "==3.10.*"
+dependencies = [
+  "torch",
+  "torchvision",
+  "basicsr",
+  "opencv-python",
+  "scikit-image",
+  "pyyaml",
+  "tqdm",
+  "einops",
+  "addict",
+  "future",
+  "lmdb",
+  "requests",
+  "scipy",
+  "pyiqa",
+  "lpips",
+  "yapf",
+  "tb-nightly",
+]

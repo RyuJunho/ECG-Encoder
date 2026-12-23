@@ -1,0 +1,5 @@
+python==3.12.3
+torch==2.8.0a0+5228986c39.nv25.06
+torchvision==0.22.0a0+95f10a4e
+numpy==1.26.4
+pillow==11.2.1

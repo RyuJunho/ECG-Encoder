@@ -1,0 +1,21 @@
+# 가중치, 특징 캐시
+*.pth
+*.pth.tar
+*.pt
+*.npy
+
+# 데이터셋, 추론 결과, 추론 입력 모음
+/Benchmark/
+/Dataset_Encoder/_stage_*/
+/Dataset_Encoder/runs_zsteer/*
+!/Dataset_Encoder/runs_zsteer/.gitkeep
+/Dataset_Encoder/results/csv/*
+!/Dataset_Encoder/results/csv/.gitkeep
+/Dataset_Encoder/runs_unet_pilot*/*_step*.pt
+/benchmark_exp/NeRCo/.cache/
+/benchmark_exp/NeRCo/saves/*/test_opt.txt
+/benchmark_exp/LightenDiffusion/agent/ld_agent_*/
+__pycache__/
+*.log
+wandb/
+.env

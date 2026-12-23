@@ -1,0 +1,11 @@
+numpy
+pillow
+torch==2.4.1+cpu
+torchvision==0.19.1+cpu
+dominate
+visdom
+tqdm
+ftfy
+regex
+setuptools
+packaging
