@@ -35,11 +35,11 @@ Overall structure of the bias correction framework (Figure 3 of the thesis). (a)
 - CUDA 12.1 + PyTorch (cu121 builds), Python 3.10. Two conda environments are used.
 - `DINO` — encoder, adaptor, scoring, NeRCo, Retinexformer, Diff-Retinex-Plus:
   ```bash
-  pip install --no-cache-dir -r requirements.txt
+  pip install --no-cache-dir -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
   ```
 - `exposure_slot` — FECNet, Exposure-slot, LightenDiffusion, Exposure_Correction, Zero-DCE++:
   ```bash
-  pip install --no-cache-dir -r requirements_baselines.txt
+  pip install --no-cache-dir -r requirements_baselines.txt --extra-index-url https://download.pytorch.org/whl/cu121
   ```
 - If the interpreters are not under `~/miniconda3/envs/`, set `PY` (DINO) and `PYE` (exposure_slot).
 - wandb is off unless `UNET_WANDB=1`. Put the key in `.env` (see `.env.example`) or run `wandb login`. Keys are never stored in code.
