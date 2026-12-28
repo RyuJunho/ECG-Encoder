@@ -4,14 +4,13 @@
 *.pt
 *.npy
 
-# 데이터셋, 추론 결과, 추론 입력 모음
+# 데이터셋, 추론 입력 모음, 채점 결과
 /Benchmark/
-/Dataset_Encoder/_stage_*/
-/Dataset_Encoder/runs_zsteer/*
-!/Dataset_Encoder/runs_zsteer/.gitkeep
-/Dataset_Encoder/results/csv/*
-!/Dataset_Encoder/results/csv/.gitkeep
-/Dataset_Encoder/runs_unet_pilot*/*_step*.pt
+/cache/stage/
+/results/raw/*
+!/results/raw/.gitkeep
+/results/csv/*
+!/results/csv/.gitkeep
 /benchmark_exp/NeRCo/.cache/
 /benchmark_exp/NeRCo/saves/*/test_opt.txt
 /benchmark_exp/LightenDiffusion/agent/ld_agent_*/
@@ -21,4 +20,4 @@ wandb/
 .env
 
 # 서버 추론 요청서 (코드가 읽지 않음)
-/Dataset_Encoder/vblab_request_*/REQUEST.md
+/dataset/train_lists/REQUEST_*.md
