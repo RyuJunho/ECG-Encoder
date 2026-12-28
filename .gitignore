@@ -19,3 +19,6 @@ __pycache__/
 *.log
 wandb/
 .env
+
+# 서버 추론 요청서 (코드가 읽지 않음)
+/Dataset_Encoder/vblab_request_*/REQUEST.md
