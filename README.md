@@ -8,16 +8,10 @@ Training and inference code of the bias correction framework: the **ECG Encoder*
 Exposure correction is the task of correcting images captured too dark or too bright to an appropriate brightness and color, and its models are mainly trained on pairs of input and ground-truth images. However, since there is no single correct answer for an image with appropriate brightness, the criteria for constructing ground truths differ from dataset to dataset, and an exposure correction model trained on one dataset shows a significant performance degradation on other datasets (cross-dataset performance degradation). Based on the well-known finding of previous studies that each dataset has its own bias, this study proposes a bias correction framework that measures the ground-truth bias of exposure correction datasets and applies it to exposure correction models. The framework consists of the Exposure Correction Ground Truth Encoder (ECG Encoder), which summarizes a small set of ground-truth images into a ground-truth bias vector, and an adaptor that corrects the outputs of frozen public pretrained models conditioned on this vector. The ECG Encoder can distinguish datasets by their ground-truth bias instead of the scene content of the ground-truth images. In cross-dataset combinations, the same adaptor is applied with and without the vector, and the two cases are compared to measure the effect of the ground-truth bias information. Evaluated on the eight datasets used for training, the ECG Encoder distinguished the datasets with an average accuracy of 94% using only eight ground-truth images. In 55 cross-dataset combinations, providing the ground-truth bias vector brought the outputs closer to the ground-truth bias of the target dataset than not providing it. The ground-truth bias vector similarity between the outputs and the test set ground truths increased from 0.43 to 0.61, and the average PSNR also improved by 0.56 dB. In 20 combinations of the external datasets PPR10K and SID and five unseen pretrained models, the similarity and PSNR also improved in all combinations without retraining, and the average PSNR improved by 1.4 dB on PPR10K and 1.5 dB on SID. These results show that the ground-truth bias of datasets is one of the causes of cross-dataset performance degradation.
 
 ## Architecture
-```mermaid
-flowchart LR
-    GT["K ground-truth images<br/>of the target dataset"] --> SIG["SigLIP 2 ViT-B/16<br/>(frozen)"]
-    SIG --> ENC["ECG Encoder<br/>(self-attention)"]
-    ENC --> Z["ground-truth bias vector z<br/>(128-dim)"]
-    IN["input image"] --> PRE["pretrained exposure<br/>correction model (frozen)"]
-    PRE --> ADP["adaptor<br/>(U-Net 2.23M, FiLM)"]
-    Z --> ADP
-    ADP --> OUT["corrected output"]
-```
+![Overall structure of the bias correction framework](img/architecture.png)
+
+Overall structure of the bias correction framework (Figure 3 of the thesis). (a) The ECG Encoder consists of a frozen feature extractor and a trainable set encoder. It is trained so that ground-truth sets drawn from the same ground-truth group are close and sets from different groups are far apart. (b) The adaptor is trained to correct the output of an exposure correction model, conditioned on the ground-truth bias vector obtained from the ground-truth group of the same dataset as the input. The ECG Encoder and the exposure correction model are frozen. (c) The bias correction framework makes a ground-truth bias vector from a few training-set ground truths of the target dataset, and the adaptor corrects the output of the exposure correction model conditioned on it.
+
 - **ECG Encoder** (`models/encoder.py`): features of blocks 3, 6, 9 and 12 of a frozen SigLIP 2 (`models/siglip_features.py`) → 2 transformer blocks over the set of images → 128-dim vector.
 - **Adaptor** (`models/adaptor.py`): U-Net with FiLM conditioning, residual output initialized to zero, trained for 150,000 steps on the outputs of 8 frozen pretrained models.
 
